@@ -391,7 +391,11 @@ function MovieSearchInput() {
   };
 
   useEffect(() => {
-    worker.current = new Worker(new URL('./fuse.worker.ts', import.meta.url));
+    worker.current = new Worker(
+      // The worker doesn't inherit the URL base set in index.ts
+      /* webpackEntryOptions: { publicPath: 'auto' } */
+      new URL('./fuse.worker.ts', import.meta.url)
+    );
 
     return () => {
       if (worker.current) {
